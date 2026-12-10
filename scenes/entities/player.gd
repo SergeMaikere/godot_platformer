@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
 
-var SPEED: int = 300
 @export var jump_velocity: int = 400
 @export var gravity: int = 600
+var SPEED: int = 300
+signal shoot ( position: Vector2, directtion: Vector2 )
 
 
 func get_direction_x () -> float: 
@@ -36,7 +37,14 @@ func process_velocity ( delta: float ):
 func move_player (delta: float):
 	velocity = process_velocity(delta)
 	move_and_slide()
+	return delta
 	
+func player_shoot (timer: Timer):
+	if not timer.is_stopped() or not Input.is_action_just_pressed('shoot'): return
+	timer.start()
+	shoot.emit(position, get_local_mouse_position().normalized())
+	return timer
 
 func _physics_process(delta: float) -> void:
 	move_player(delta)
+	player_shoot($ReloadTime)

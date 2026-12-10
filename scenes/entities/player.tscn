@@ -9,3 +9,7 @@ shape = SubResource("CapsuleShape2D_0qees")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2027186933]
 zoom = Vector2(3, 3)
+
+[node name="ReloadTime" type="Timer" parent="." unique_id=1397488552]
+wait_time = 0.5
+one_shot = true
