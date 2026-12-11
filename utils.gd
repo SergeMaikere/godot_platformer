@@ -14,6 +14,7 @@ static func add_direction ( node: Node2D, direction: Vector2 ):
 	node.direction = direction
 	return node
 	
+	
 static func add_a_child ( parent: Node2D, child: Node2D ):
 	parent.add_child(child)
 	return child
